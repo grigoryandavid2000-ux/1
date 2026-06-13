@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Варианты меню Щегол</title>
+  <style>
+    :root {
+      --green: #143d2b;
+      --cream: #f4ead8;
+      --orange: #d46f2c;
+      --dark: #171717;
+      --white: #fffaf0;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+    }
+    section {
+      padding: 80px 7%;
+      border-bottom: 1px solid rgba(0,0,0,.15);
+    }
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1;
+    }
+    h2 {
+      font-size: clamp(42px, 7vw, 100px);
+      color: var(--green);
+      margin-bottom: 35px;
+    }
+    .tag {
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    button {
+      border: none;
+      cursor: pointer;
+      font: inherit;
+    }
+    /* ВАРИАНТ 1 — журнальный */
+    .magazine-menu {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .magazine-menu img {
+      height: 560px;
+      border-radius: 32px;
+    }
+    .magazine-info {
+      background: var(--green);
+      color: var(--cream);
+      padding: 50px;
+      border-radius: 32px;
+    }
+    .magazine-info h3 {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+    .price {
+      font-size: 32px;
+      color: var(--orange);
+      margin: 25px 0;
+    }
+    .menu-nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .menu-nav button {
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--green);
+    }
+    .menu-nav button.active {
+      background: var(--orange);
+      color: white;
+    }
+    /* ВАРИАНТ 2 — Apple cards */
+    .apple-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .apple-card {
+      min-height: 430px;
+      border-radius: 34px;
+      overflow: hidden;
+      background: var(--white);
+      position: relative;
+      transition: .35s ease;
+    }
+    .apple-card:hover {
+      transform: translateY(-8px);
+    }
+    .apple-card img {
+      height: 310px;
+      transition: .45s ease;
+    }
+    .apple-card:hover img {
+      transform: scale(1.08);
+    }
+    .apple-card-content {
+      padding: 24px;
+    }
+    .apple-card h3 {
+      font-size: 30px;
+      color: var(--green);
+    }
+    .apple-card span {
+      color: var(--orange);
+      font-size: 22px;
+      font-weight: 700;
+    }
+    /* ВАРИАНТ 3 — карусель */
+    .carousel-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 24px;
+      animation: scroll 22s linear infinite;
+    }
+    .carousel-card {
+      min-width: 330px;
+      background: var(--green);
+      color: var(--cream);
+      border-radius: 30px;
+      overflow: hidden;
+    }
+    .carousel-card img {
+      height: 300px;
+    }
+    .carousel-card div {
+      padding: 24px;
+    }
+    .carousel-card h3 {
+      font-size: 34px;
+    }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    /* ВАРИАНТ 4 — модальное меню */
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .small-card {
+      background: var(--white);
+      border-radius: 26px;
+      overflow: hidden;
+      transition: .3s;
+    }
+    .small-card:hover {
+      transform: translateY(-6px);
+    }
+    .small-card img {
+      height: 220px;
+    }
+    .small-card div {
+      padding: 18px;
+    }
+    .small-card h3 {
+      color: var(--green);
+      font-size: 24px;
+    }
+    .modal-demo {
+      margin-top: 40px;
+      background: rgba(20,61,43,.95);
+      border-radius: 36px;
+      padding: 35px;
+      color: var(--cream);
+      display: grid;
+      grid-template-columns: .9fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+    .modal-demo img {
+      height: 420px;
+      border-radius: 28px;
+    }
+    .modal-demo h3 {
+      font-size: 56px;
+    }
+    .options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .options button {
+      background: var(--cream);
+      color: var(--green);
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+    .add {
+      background: var(--orange);
+      color: white;
+      padding: 16px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    /* боковую рулетку заменить на стильную навигацию */
+    .side-menu {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(20,61,43,.92);
+      padding: 14px;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 10;
+    }
+    .side-menu a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 999px;
+    }
+    .side-menu a:hover {
+      background: var(--orange);
+    }
+    @media (max-width: 900px) {
+      .magazine-menu,
+      .modal-demo {
+        grid-template-columns: 1fr;
+      }
+      .apple-grid,
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+      .side-menu {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="side-menu">
+    <a href="#v1">Журнал</a>
+    <a href="#v2">Карточки</a>
+    <a href="#v3">Карусель</a>
+    <a href="#v4">Модалка</a>
+  </nav>
+  <section id="v1">
+    <p class="tag">Вариант 1</p>
+    <h2>Журнальное меню</h2>
+    <div class="menu-nav">
+      <button class="active">Кофе</button>
+      <button>Десерты</button>
+      <button>Еда</button>
+      <button>Сезонное</button>
+      <button>Не кофе</button>
+    </div>
+    <div class="magazine-menu">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200" alt="Кофе">
+      <div class="magazine-info">
+        <h3>Капучино</h3>
+        <p>Классика на эспрессо с мягкой молочной текстурой. Спокойный вкус на каждый день.</p>
+        <div class="price">от 240 ₽</div>
+        <button class="add">Подробнее</button>
+      </div>
+    </div>
+  </section>
+  <section id="v2">
+    <p class="tag">Вариант 2</p>
+    <h2>Большие карточки</h2>
+    <div class="apple-grid">
+      <div class="apple-card">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200">
+        <div class="apple-card-content">
+          <h3>Латте</h3>
+          <p>Мягкий молочный кофе</p>
+          <span>от 260 ₽</span>
+        </div>
+      </div>
+      <div class="apple-card">
+        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=1200">
+        <div class="apple-card-content">
+          <h3>Чизкейк</h3>
+          <p>Десерт к кофе</p>
+          <span>от 320 ₽</span>
+        </div>
+      </div>
+      <div class="apple-card">
+        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1200">
+        <div class="apple-card-content">
+          <h3>Раф</h3>
+          <p>Сливочный кофейный напиток</p>
+          <span>от 280 ₽</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="v3">
+    <p class="tag">Вариант 3</p>
+    <h2>Живая карусель</h2>
+    <div class="carousel-wrap">
+      <div class="carousel-track">
+        <div class="carousel-card">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200">
+          <div><h3>Американо</h3><p>от 190 ₽</p></div>
+        </div>
+        <div class="carousel-card">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200">
+          <div><h3>Флэт уайт</h3><p>от 280 ₽</p></div>
+        </div>
+        <div class="carousel-card">
+          <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=1200">
+          <div><h3>Айс латте</h3><p>от 270 ₽</p></div>
+        </div>
+        <div class="carousel-card">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200">
+          <div><h3>Капучино</h3><p>от 240 ₽</p></div>
+        </div>
+        <!-- дубль для бесконечной прокрутки -->
+        <div class="carousel-card">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200">
+          <div><h3>Американо</h3><p>от 190 ₽</p></div>
+        </div>
+        <div class="carousel-card">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200">
+          <div><h3>Флэт уайт</h3><p>от 280 ₽</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="v4">
+    <p class="tag">Вариант 4</p>
+    <h2>Карточка + красивое открытие</h2>
+    <div class="modal-grid">
+      <div class="small-card">
+        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1200">
+        <div>
+          <h3>Раф</h3>
+          <p>от 280 ₽</p>
+        </div>
+      </div>
+      <div class="small-card">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200">
+        <div>
+          <h3>Латте</h3>
+          <p>от 260 ₽</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-demo">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200">
+      <div>
+        <p class="tag">Открытая карточка</p>
+        <h3>Капучино</h3>
+        <p>Эспрессо, молоко и плотная молочная пена. Можно выбрать объём, молоко и сахар.</p>
+        <div class="options">
+          <button>200 мл</button>
+          <button>300 мл</button>
+          <button>400 мл</button>
+        </div>
+        <div class="options">
+          <button>Обычное</button>
+          <button>Кокосовое</button>
+          <button>Безлактозное</button>
+        </div>
+        <button class="add">Добавить в заказ</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
